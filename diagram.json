@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "author": "Antigravity AI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": -100, "left": 150, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": 150, "left": 150, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-resistor", "id": "res1", "top": 220, "left": 140, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "esp:RX", "", [] ],
+    [ "esp:3V3", "ldr:VCC", "red", [ "v0" ] ],
+    [ "esp:GND.1", "ldr:GND", "black", [ "v0" ] ],
+    [ "esp:D34", "ldr:AO", "green", [ "v0" ] ],
+    [ "esp:D25", "led:A", "gold", [ "v0" ] ],
+    [ "led:C", "res1:1", "black", [ "v0" ] ],
+    [ "res1:2", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
